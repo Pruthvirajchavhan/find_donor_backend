@@ -93,4 +93,30 @@ const bloodDonationValidator = () => {
   ];
 };
 
-export { registerUserValidator, loginUserValidator, bloodDonationValidator };
+const bloodRequestValidator = () => {
+  return [
+    body("bloodGroup")
+      .notEmpty()
+      .withMessage("Blood group is required")
+      .isIn(["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"])
+      .withMessage("Invalid blood group"),
+
+    body("unitsRequired")
+      .notEmpty()
+      .withMessage("Units required is required")
+      .isInt({ min: 1 })
+      .withMessage("Units required must be a positive integer"),
+
+    body("hospital")
+      .optional()
+      .isLength({ min: 2 })
+      .withMessage("Hospital name must be at least 2 characters"),
+
+    body("city")
+      .optional()
+      .isLength({ min: 2 })
+      .withMessage("City name must be at least 2 characters"),
+  ];
+};
+
+export { registerUserValidator, loginUserValidator, bloodDonationValidator, bloodRequestValidator };

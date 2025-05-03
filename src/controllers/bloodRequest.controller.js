@@ -6,10 +6,18 @@ import asyncHandler from "../utils/asyncHandler.util.js";
 
 // Create blood request
 const createBloodRequest = asyncHandler(async (req, res) => {
-  const { bloodGroup, unitsRequired, hospital, city } = req.body;
+  const { bloodGroup, unitsRequired, hospital, city, status } = req.body;
 
   // Assign requester from logged in user
   const requester = req.user.id;
+
+  const existingRequest = await BloodRequest.findOne({ requester });
+
+  if (existingRequest) {
+    return res
+      .status(400)
+      .json(new ApiError(400, "You have already made a blood request."));
+  }
 
   // Create new request
   const bloodRequest = await BloodRequest.create({
@@ -17,6 +25,7 @@ const createBloodRequest = asyncHandler(async (req, res) => {
     bloodGroup,
     unitsRequired,
     hospital,
+    status,
     city,
   });
 
