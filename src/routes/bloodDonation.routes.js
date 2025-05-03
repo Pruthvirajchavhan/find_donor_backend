@@ -13,7 +13,7 @@ import validateRequest from "../middlewares/authValidator.middleware.js";
 const router = express.Router();
 
 router
-  .route("/donate-blood")
+  .route("/")
   .post(bloodDonationValidator(), validateRequest, isLogggedIn, createDonation);
 
 router.route("/donations").get(isLogggedIn, getAllDonations);
