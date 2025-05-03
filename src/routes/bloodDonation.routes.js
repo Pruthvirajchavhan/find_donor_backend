@@ -1,6 +1,7 @@
 import express from "express";
 import {
   createDonation,
+  deleteDonationById,
   getAllDonations,
   getAllDonationsById,
   updateDonationById,
@@ -18,5 +19,6 @@ router
 router.route("/donations").get(isLogggedIn, getAllDonations);
 router.route("/:donationId").get(isLogggedIn, getAllDonationsById);
 router.route("/:donationId").put(isLogggedIn, updateDonationById);
+router.route("/:donationId").delete(isLogggedIn, deleteDonationById);
 
 export default router;

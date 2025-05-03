@@ -100,9 +100,29 @@ const updateDonationById = asyncHandler(async (req, res) => {
     );
 });
 
+const deleteDonationById = asyncHandler(async (req, res) => {
+  const { donationId } = req.params;
+
+  if (!mongoose.Types.ObjectId.isValid(donationId)) {
+    return res.status(400).json(new ApiError(400, "Invalid donation ID format"));
+  }
+
+  const deletedDonation = await BloodDonation.findByIdAndDelete(donationId);
+
+  if (!deletedDonation) {
+    return res.status(404).json(new ApiError(404, "Donation record not found"));
+  }
+
+  return res
+    .status(200)
+    .json(new ApiResponse(200, deletedDonation, "Donation deleted successfully"));
+});
+
+
 export {
   createDonation,
   getAllDonations,
   getAllDonationsById,
   updateDonationById,
+  deleteDonationById
 };
