@@ -3,11 +3,15 @@ import BloodDonation from "../models/BloodDonation.model.js";
 import { ApiError } from "../utils/apiError.util.js";
 import { ApiResponse } from "../utils/apiResponse.util.js";
 import asyncHandler from "../utils/asyncHandler.util.js";
+import User from "../models/User.model.js";
 
 const createDonation = asyncHandler(async (req, res) => {
-  let { donor, bloodGroup, donationDate, location, unitsDonated } = req.body;
+  let { donor, name, bloodGroup, donationDate, location, unitsDonated } = req.body;
 
   donor = req.user.id;
+  const user = await User.findById(req.user.id)
+
+  name = user.fullName
 
   const userDonor = await BloodDonation.findOne({ donor });
 
@@ -19,6 +23,7 @@ const createDonation = asyncHandler(async (req, res) => {
 
   const donorCreated = await BloodDonation.create({
     donor,
+    name,
     bloodGroup,
     donationDate,
     location,

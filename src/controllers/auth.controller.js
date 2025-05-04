@@ -127,10 +127,14 @@ const logoutUser = asyncHandler(async (req, res) => {
 
 const profile = asyncHandler(async (req, res) => {
     const donations = await BloodDonation.find().populate('donor', 'name email bloodGroup'); 
+    console.log(req.user.id)
+    const user = await User.findById(req.user.id)
+    const profileName = user.fullName
+    const userId = user._id
+
     // yaha 'donor' field ko populate kar rahe hain
     // 'name email bloodGroup' mtlb sirf ye fields chahiye (optional hai)
-    console.log(donations)
-    return res.status(200).json(new ApiResponse(200, donations))
+    return res.status(200).json(new ApiResponse(200, {donations, profileName, userId}))
 })
 
 export { registerUser, loginUser, logoutUser, profile };
