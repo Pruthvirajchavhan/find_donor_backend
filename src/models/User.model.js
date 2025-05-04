@@ -66,14 +66,14 @@ userSchema.methods.matchPassword = async function (password) {
 };
 
 userSchema.methods.generateAccessToken = function () {
-  return jwt.sign({ id: this._id }, "f64d0a5b8f2fe694af88bd1fc3afe31c2bcad01959c4bd75460966689523ada0", {
-    expiresIn: "1d",
+  return jwt.sign({ id: this._id }, process.env.ACCESS_TOKEN_SECRET, {
+    expiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN,
   });
 };
 
 userSchema.methods.generateRefreshToken = function () {
-  return jwt.sign({ id: this._id }, "674c322777212187d6eff071d4029cd9faa9d82c0629e77b5c75673d77ac5fae", {
-    expiresIn: "20d",
+  return jwt.sign({ id: this._id }, process.env.REFRESH_TOKEN_SECRET, {
+    expiresIn: process.env.REFRESH_TOKEN_EXPIRES_IN,
   });
 };
 
